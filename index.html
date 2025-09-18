@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Random Electronics Topic Selector</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 30px;
+            text-align: center;
+            background-color: #f5f5f5;
+        }
+        #button-container {
+            margin-bottom: 30px;
+        }
+        button {
+            padding: 15px 30px;
+            font-size: 18px;
+            cursor: pointer;
+            border: none;
+            border-radius: 8px;
+            background-color: #28a745;
+            color: white;
+            transition: 0.3s;
+        }
+        button:hover {
+            background-color: #1e7e34;
+        }
+        #topic-container {
+            min-height: 80px;
+            padding: 20px;
+            font-size: 20px;
+            font-weight: bold;
+            color: #333;
+            background-color: #fff;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px rgba(0,0,0,0.1);
+            word-wrap: break-word;
+        }
+    </style>
+</head>
+<body>
+    <h1>Random Electronics Topic Selector</h1>
+    <div id="button-container">
+        <button onclick="showRandomTopic()">Show Random Topic</button>
+    </div>
+    <div id="topic-container">Click the button to get a topic!</div>
+
+    <script>
+        const topics = [
+            /* Network Analysis */
+            "Basic circuit elements (R, L, C)", "Kirchhoff's laws", "Ohm's law", "Series and parallel circuits", "Voltage and current division", "Star-Delta transformation", "Thevenin theorem", "Norton theorem", "Superposition theorem", "Maximum power transfer theorem", "Mesh analysis", "Nodal analysis", "Reciprocity theorem", "Millman's theorem", "Two-port network parameters (Z, Y, H, ABCD)", "Network functions", "Poles and zeros", "Stability of network functions", "Driving point and transfer functions", "Laplace transform in circuit analysis", "Step response and impulse response", "Frequency response", "Resonance in series and parallel circuits", "Coupled circuits and mutual inductance", "Transient response of RL, RC, RLC circuits", "Initial and final value theorem",
+
+            /* Signals and Systems */
+            "Definition of signal and system", "Classification of signals (continuous, discrete, periodic, aperiodic)", "Classification of systems (linear, nonlinear, time-invariant, time-varying, causal, non-causal, stable, unstable)", "Impulse signal", "Step signal", "Ramp signal", "Exponential and sinusoidal signals", "Fourier series", "Fourier transform", "Laplace transform", "Z-transform", "Convolution", "Correlation", "Sampling theorem", "Discrete-time signals", "Difference equations", "System response using Laplace and Z-transform", "Transfer function", "Frequency response", "Bode plot", "Nyquist plot", "Stability criteria (Routh-Hurwitz, Nyquist)",
+
+            /* Control Systems */
+            "Open loop and closed loop systems", "Feedback control systems", "Block diagram representation", "Signal flow graph", "Transfer function", "Time response analysis (first order, second order systems)", "Steady-state error", "Control system performance indices (rise time, settling time, overshoot, peak time)", "Stability analysis (Routh-Hurwitz, Root locus, Bode, Nyquist)", "Compensation techniques (lag, lead, lag-lead)", "PID controllers", "State-space analysis", "Controllability and observability", "Sampled data systems", "Digital control systems", "Frequency domain specifications", "Gain and phase margin", "Nichols chart",
+
+            /* Analog Electronics */
+            "Semiconductor basics", "PN junction diode", "Zener diode", "LED, photodiode", "BJT structure and operation", "BJT characteristics", "BJT biasing (fixed, collector feedback, voltage divider, emitter bias)", "Thermal stability", "BJT small-signal model", "CE, CB, CC configurations", "FET basics (JFET, MOSFET)", "FET characteristics", "FET biasing", "MOSFET operation", "Amplifiers (CE, CS, CB)", "Amplifier parameters (gain, input/output resistance, bandwidth, efficiency)", "Feedback amplifiers", "Oscillators (RC, LC, crystal)", "Power amplifiers (Class A, B, AB, C)", "Multistage amplifiers", "Switched-mode amplifiers", "Differential amplifiers", "Operational amplifier (op-amp) basics", "Op-amp applications (inverting, non-inverting, integrator, differentiator, comparator, filter)",
+
+            /* Digital Electronics */
+            "Number systems (binary, octal, decimal, hexadecimal)", "Boolean algebra", "Logic gates (AND, OR, NOT, NAND, NOR, XOR, XNOR)", "Simplification techniques (K-map, Boolean laws)", "Combinational logic circuits (adder, subtractor, multiplexer, demultiplexer, encoder, decoder)", "Sequential circuits (flip-flops: SR, JK, D, T)", "Counters (asynchronous, synchronous)", "Shift registers", "Memory devices (RAM, ROM, PROM, EEPROM, Flash)", "Digital IC families (TTL, CMOS, ECL)", "Digital to analog conversion (DAC)", "Analog to digital conversion (ADC)", "Finite state machines", "Timing diagrams", "Design of sequential circuits", "Programmable logic devices (PLD, FPGA, CPLD)",
+
+            /* Electromagnetic Theory */
+            "Coulomb's law", "Electric field intensity", "Electric flux density", "Gauss's law", "Electric potential", "Capacitance", "Energy stored in electric field", "Current density", "Ohm's law in point form", "Continuity equation", "Magnetic field intensity", "Biot-Savart law", "Ampere's law", "Faraday's law", "Lenz's law", "Self and mutual inductance", "Magnetic energy", "Magnetization and B-H curve", "Maxwell's equations", "Wave equation", "Plane wave propagation", "Reflection and refraction", "Skin effect", "Transmission lines (parameters, characteristics, propagation constant, VSWR, impedance matching)",
+
+            /* Electrical Measurements */
+            "Measurement of voltage, current, power, energy", "DC and AC bridges", "Wheatstone bridge", "Kelvin bridge", "Maxwell bridge", "Schering bridge", "Anderson bridge", "Measurement of inductance, capacitance, resistance", "Instrument transformers (CT, PT)", "Errors in measurement", "Digital meters (digital voltmeter, digital ammeter)", "Oscilloscope usage", "Transducer basics", "Signal conditioning", "Power factor measurement", "Frequency measurement", "Instrumentation amplifiers", "Energy meters (electromechanical, electronic)", "Data acquisition systems", "Noise and interference in measurements"
+        ];
+
+        function showRandomTopic() {
+            const randomIndex = Math.floor(Math.random() * topics.length);
+            document.getElementById('topic-container').innerText = topics[randomIndex];
+        }
+    </script>
+</body>
+</html>
